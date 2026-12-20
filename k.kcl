@@ -1,6 +1,6 @@
 package {
     name = "office_comments"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1394 K 批注线程 (用户界面 / 办公应用)"
