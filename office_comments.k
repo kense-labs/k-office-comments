@@ -1,7 +1,7 @@
 namespace office_comments;
 
 import std;
-import .internal.core;
+import .internal.office_comments_core;
 
 struct CommentThread {
     doc_len:      i64  = 100,
@@ -28,7 +28,7 @@ fn add_comment(th: CommentThread&, start: i64, end: i64, body_len: i64) -> Comme
     if th.closed {
         return CommentResult { ok: false, rc: 1, .. };
     }
-    if body_len <= 0 || !core::valid_anchor(start, end, th.doc_len) {
+    if body_len <= 0 || !office_comments_core::valid_anchor(start, end, th.doc_len) {
         return CommentResult { ok: false, rc: 2, .. };
     }
     if th.count >= th.max_comments {

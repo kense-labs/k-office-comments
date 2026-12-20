@@ -1,4 +1,4 @@
-namespace core;
+namespace office_comments_core;
 
 fn valid_anchor(start: i64, end: i64, doc_len: i64) -> bool {
     return start >= 0 && end >= start && end <= doc_len;
