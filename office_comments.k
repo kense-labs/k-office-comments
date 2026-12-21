@@ -16,7 +16,7 @@ struct CommentResult {
     comment_id: i64  = 0,
 }
 
-fn comments_diagnostic(rc: i64) -> const u8[:] {
+inline fn comments_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "comment_thread_closed"; }
     if rc == 2 { return "invalid_comment_anchor_or_body"; }
@@ -24,7 +24,7 @@ fn comments_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn add_comment(th: CommentThread&, start: i64, end: i64, body_len: i64) -> CommentResult {
+inline fn add_comment(th: CommentThread&, start: i64, end: i64, body_len: i64) -> CommentResult {
     if th.closed {
         return CommentResult { ok: false, rc: 1, .. };
     }
